@@ -1,0 +1,13 @@
+settings:
+  digits: 3
+  itemformat: yaml
+  parent: URS
+  prefix: SPEC
+  sep: ''
+attributes:
+  defaults:
+    component: core        # core | runtime | git_hook | ci
+    deterministic: true    # true (deterministic code) | false (LLM/agent)
+  publish:
+    - component
+    - deterministic

@@ -1,0 +1,15 @@
+settings:
+  digits: 3
+  itemformat: yaml
+  parent: URS
+  prefix: RISK
+  sep: ''
+attributes:
+  defaults:
+    csa_risk: high         # high | medium | low (per FDA CSA)
+    impact: ''             # Required non-empty impact description
+    mitigation_type: technical_control  # technical_control | procedural_control | human_review
+  publish:
+    - csa_risk
+    - impact
+    - mitigation_type

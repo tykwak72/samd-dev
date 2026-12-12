@@ -1,0 +1,15 @@
+settings:
+  digits: 3
+  itemformat: yaml
+  parent: SPEC
+  prefix: VER
+  sep: ''
+attributes:
+  defaults:
+    ver_type: OQ           # IQ | OQ | PQ
+    assurance_method: scripted  # scripted (formal test) | unscripted (exploratory test)
+    test_ref: ''           # Linked pytest path/node ID (e.g.: tests/unit/test_invariants.py::test_orphan)
+  publish:
+    - ver_type
+    - assurance_method
+    - test_ref

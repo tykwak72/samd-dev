@@ -1,0 +1,12 @@
+settings:
+  digits: 3
+  itemformat: yaml
+  prefix: URS
+  sep: ''
+attributes:
+  defaults:
+    category: functional   # functional | data_integrity | security | usability | compliance
+    rationale: ''          # Required non-empty justification or regulatory source
+  publish:
+    - category
+    - rationale
