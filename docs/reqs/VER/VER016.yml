@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.15
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: qsM6AivBuiH1EFiBZs4Tl05lrwBSx85qxz2w6JFPhwo=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv002_rejects_uncovered_urs_and_risk
+text: |
+  Verify INV-002 rejects active URS and RISK items lacking required downstream coverage.
+ver_type: OQ

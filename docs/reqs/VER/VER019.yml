@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.18
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: dFf1GHSAlazE0wUdP9XNDEaQ1QMKGa8TrVrmkR8kdi0=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv003_medium_requires_ver_and_low_allows_none
+text: |
+  Verify INV-003 mandates at least one VER for medium CSA risks and allows omitting VER for low CSA risks.
+ver_type: OQ

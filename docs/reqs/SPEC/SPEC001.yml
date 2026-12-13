@@ -1,0 +1,14 @@
+active: true
+component: core
+derived: false
+deterministic: true
+header: ''
+level: 1.0
+links:
+- RISK001: NoYh3JyNGQCmnVM5nzJ2fUAek2ZMTAQ_jLJTzvAsm-U=
+- URS001: XurLrBGT0bt3m3r0IOfkPgVMzewMR3XBvY32O9cuMj8=
+normative: true
+ref: ''
+reviewed: kQz6sHI1FATyV0wPS__6TbT64CVXL31pHtJmZZuCGzY=
+text: |
+  core/check_invariants.py enforces INV-001 by verifying .doorstop.yml placement and reviewed attribute coverage, restricting non-normative items to URS, validating attribute enums and strict boolean types, rejecting unfinished draft markers, and catching Doorstop tree errors.

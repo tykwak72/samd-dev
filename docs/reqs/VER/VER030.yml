@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.29
+links:
+- SPEC004: lMTB99C-vd6DAMpmoU8vSywNBQ9I-Ie6cPVV1juoX78=
+normative: true
+ref: ''
+reviewed: cDJ2X63p-z_MKf9Rac7g3dkLDTI4CxDHFDrQpKcViPQ=
+test_ref: |
+  tests/pq/test_workflow.py::test_pq_attribute_edit_invalidates_review_and_triggers_suspect
+text: |
+  Verify controlled custom attribute edits invalidate review hashes and upstream edits trigger suspect links under doorstop -F -e.
+ver_type: PQ

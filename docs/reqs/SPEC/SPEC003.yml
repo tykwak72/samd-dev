@@ -1,0 +1,14 @@
+active: true
+component: core
+derived: false
+deterministic: true
+header: ''
+level: 1.2
+links:
+- RISK003: JarkveT9Pk822o9qGapnJIVtGmLWUZaxLF1O-AAlQEI=
+- URS003: uiF08hIadWKmnbJeUItA5JjKMYkD2uw3NBRp6ezTb5s=
+normative: true
+ref: ''
+reviewed: okgc91kM9jXY0Ojt3jV6rDeKKCAqatvR-uLSw2Pzifw=
+text: |
+  core/check_invariants.py enforces INV-005 and INV-006 by validating 1:1 AST and pytest marker bindings for scripted VER items, forbidding test_ref on unscripted items, gating unreviewed items unless --allow-unreviewed is supplied, and returning non-zero exit codes with stderr diagnostics.

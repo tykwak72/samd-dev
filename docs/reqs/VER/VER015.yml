@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.14
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: drEqFlQJPEjfLLaYvPsyVDFSYDo28BRAiIFkz_PfpaM=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv002_rejects_missing_primary_parent
+text: |
+  Verify INV-002 rejects child items missing their mandatory primary parent link.
+ver_type: OQ

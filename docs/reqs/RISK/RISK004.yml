@@ -1,0 +1,15 @@
+active: true
+csa_risk: high
+derived: false
+header: ''
+impact: |
+  Clinically or regulatorily inaccurate requirements authored by AI agents, or local procedural bypass of review prohibitions, could compromise downstream SaMD compliance.
+level: 1.3
+links:
+- URS004: _ExMUbkXmLf1MSGevWpgaqKl9u0OMO8dHuJQUKHkDMk=
+mitigation_type: human_review
+normative: true
+ref: ''
+reviewed: uvoLVQTr8-Uha4ILOEjem-snJUxRoCtQ5Qo2k0-fGOE=
+text: |
+  AI coding agents may introduce inaccurate regulatory semantics into structurally valid items or violate local AGENTS.md restrictions without cryptographic local enforcement.

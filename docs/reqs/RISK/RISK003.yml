@@ -1,0 +1,15 @@
+active: true
+csa_risk: high
+derived: false
+header: ''
+impact: |
+  Invalid test references, duplicate test mappings, or auto-stamped review hashes during local commits could create false verification evidence and bypass human sign-off.
+level: 1.2
+links:
+- URS003: uiF08hIadWKmnbJeUItA5JjKMYkD2uw3NBRp6ezTb5s=
+mitigation_type: technical_control
+normative: true
+ref: ''
+reviewed: BIyFITF4rqxIdOQ-HFfUdKZjAC2C2-QAK3GoYv82PnI=
+text: |
+  Scripted verification items could reference missing or unmarked tests, local hooks could silently stamp unreviewed items, or unreviewed changes could reach a qualified baseline.

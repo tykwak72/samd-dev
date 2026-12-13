@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: '1.30'
+links:
+- SPEC005: A1F9kIzUEnjHIq5NDDWv5bvvE3kRDRFznV0EN1KI3L0=
+normative: true
+ref: ''
+reviewed: l02SV1PT1GgaJlNMphGfJYfrJstB1uRe09LyBUOX79Q=
+test_ref: tests/pq/test_workflow.py::test_pq_publish_generates_rtm_artifacts
+text: |
+  Verify doorstop publish exports Markdown RTM documents covering URS, RISK, SPEC, and VER.
+ver_type: PQ

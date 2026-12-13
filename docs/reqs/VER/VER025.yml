@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.24
+links:
+- SPEC003: 0hm73uHBff187Hl48NgT8OuY7cylyi4Y9GP4LLyfiuA=
+normative: true
+ref: ''
+reviewed: derdob0R3uAH4LT1Pu-s63ZoblzIij2CqtgkqRg8SVA=
+test_ref: tests/oq/test_invariants.py::test_inv005_rejects_duplicate_test_ref
+text: |
+  Verify INV-005 rejects duplicate test_ref bindings across distinct active VER items.
+ver_type: OQ

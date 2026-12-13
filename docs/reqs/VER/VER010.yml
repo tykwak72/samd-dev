@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.9
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: vD774QEnW1-r6U6c_f5nMEtLaheymI6LixjKBs1LzTs=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv001_non_normative_allowed_only_in_urs
+text: |
+  Verify INV-001 allows non-normative items in URS while rejecting them in RISK, SPEC, and VER.
+ver_type: OQ

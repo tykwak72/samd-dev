@@ -1,0 +1,14 @@
+active: true
+component: ci
+derived: false
+deterministic: true
+header: ''
+level: 1.4
+links:
+- RISK005: guszHeNKmqFjv3gBzWf6gQr80BRzrlP6xY8MHNA4LSU=
+- URS005: yl9FZVgLktyTTD2BRD52VvXmutIFgMkxuxd-GCR18aA=
+normative: true
+ref: ''
+reviewed: U4zORh3iNc0ngjisfK1fmy9ZKTexGA608O5-TwNTY2A=
+text: |
+  The qualification environment and .github/workflows/ci.yml verify Python >= 3.11, SOUP dependencies, Doorstop CLI and tree structure, core package importability, strict invariant and Doorstop gates, and reproducible Markdown RTM and JUnit artifact export.

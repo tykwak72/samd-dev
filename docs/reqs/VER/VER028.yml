@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.27
+links:
+- SPEC004: lMTB99C-vd6DAMpmoU8vSywNBQ9I-Ie6cPVV1juoX78=
+normative: true
+ref: ''
+reviewed: HI4kIQhgpKK9eWUO81tOehF-RTcR2kI0HHvkLEev4rc=
+test_ref: |
+  tests/pq/test_workflow.py::test_pq_end_to_end_authoring_commit_review_and_release_gate
+text: |
+  Verify end-to-end authoring, pre-commit local commit without auto-stamping, human doorstop review, and strict release gating.
+ver_type: PQ

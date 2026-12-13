@@ -1,0 +1,14 @@
+active: true
+component: core
+derived: false
+deterministic: true
+header: ''
+level: 1.1
+links:
+- RISK002: xY-lUmuld02PesyS8XaS3pDYceYhaCv34a5FNyMXmko=
+- URS002: RDhRgJWLzoLqDaZt5SBMnjbsVEd8xbiJg6e0S8fjsgM=
+normative: true
+ref: ''
+reviewed: zILSk8nMGmpkiV3WgTLZ7xaFNwn0CmL_Zppu6eWvRj8=
+text: |
+  core/check_invariants.py enforces INV-002, INV-003, and INV-004 by validating allowed link directions and bidirectional coverage, scaling required VER rigor by csa_risk and mitigation_type, and mandating deterministic scripted verification for core and deterministic specifications.

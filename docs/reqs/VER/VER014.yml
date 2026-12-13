@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.13
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: aQnWPkCTpiwPm2ta2tldJYQSGliCOf4SxY5Diwz824E=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv002_rejects_disallowed_link_direction
+text: |
+  Verify INV-002 rejects links violating allowed upstream document directions.
+ver_type: OQ

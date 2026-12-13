@@ -1,0 +1,15 @@
+active: true
+csa_risk: medium
+derived: false
+header: ''
+impact: |
+  Incompatible Python or SOUP dependency versions, inactive Git hooks, or missing RTM artifacts could invalidate qualification reproducibility and audit readiness.
+level: 1.4
+links:
+- URS005: yl9FZVgLktyTTD2BRD52VvXmutIFgMkxuxd-GCR18aA=
+mitigation_type: technical_control
+normative: true
+ref: ''
+reviewed: pIHqwRDLEauBXyr030gAuBJXSTR8VoXf2nlh2bKMw6A=
+text: |
+  Qualification checks could execute on an unqualified runtime environment or release without complete traceability and test execution evidence.

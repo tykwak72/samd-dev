@@ -1,0 +1,15 @@
+active: true
+csa_risk: high
+derived: false
+header: ''
+impact: |
+  Orphaned requirements, unmitigated high-risk hazards, or unscripted verification on core enforcement code could allow defective SaMD artifacts into release.
+level: 1.1
+links:
+- URS002: RDhRgJWLzoLqDaZt5SBMnjbsVEd8xbiJg6e0S8fjsgM=
+mitigation_type: technical_control
+normative: true
+ref: ''
+reviewed: UnJfOTo2buP17emZjLBpXRqADOShA38lZcJ_Mtzovz4=
+text: |
+  Broken graph topology, insufficient verification rigor for high or medium CSA risks, or non-deterministic handling of core components could compromise traceability integrity.

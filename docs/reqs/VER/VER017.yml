@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.16
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: 4hU-60u5lOiiTtCLgAmQBTiNL0Riln22P5jrB9fn1HM=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv003_high_technical_control_requires_scripted_oq_or_pq
+text: |
+  Verify INV-003 requires scripted OQ or PQ verification for high CSA risks with technical_control.
+ver_type: OQ

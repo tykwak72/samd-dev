@@ -1,0 +1,13 @@
+active: true
+category: compliance
+derived: false
+header: ''
+level: 1.3
+links: []
+normative: true
+rationale: |
+  Separates probabilistic AI authoring from human regulatory accountability when local hash checks alone cannot distinguish execution actors.
+ref: ''
+reviewed: _ExMUbkXmLf1MSGevWpgaqKl9u0OMO8dHuJQUKHkDMk=
+text: |
+  The system shall partition AI coding agent authoring from human review and release approval through local procedural controls, human semantic inspection, and remote branch protection with strict CI gating.

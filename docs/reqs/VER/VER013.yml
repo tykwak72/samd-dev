@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.12
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: mHk6vX1aoIxSGuZwynxUeZK_IURYyS_qwhVKJcbdIEo=
+test_ref: tests/oq/test_invariants.py::test_inv001_handles_doorstop_tree_error
+text: |
+  Verify INV-001 catches structural Doorstop tree errors and reports deterministic diagnostics.
+ver_type: OQ

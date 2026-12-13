@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.25
+links:
+- SPEC003: 0hm73uHBff187Hl48NgT8OuY7cylyi4Y9GP4LLyfiuA=
+normative: true
+ref: ''
+reviewed: dnQ5oUHqPG7krx2iozlXH13n95iprKA3S6wwVcEc6RE=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv006_review_gate_and_allow_unreviewed_flag
+text: |
+  Verify INV-006 blocks unreviewed normative items in strict mode and defers only when --allow-unreviewed is set.
+ver_type: OQ

@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.3
+links:
+- SPEC005: A1F9kIzUEnjHIq5NDDWv5bvvE3kRDRFznV0EN1KI3L0=
+normative: true
+ref: ''
+reviewed: hl7SVMRcdeLhJIxBCcVCcgoSprZFf_BL9G_YaU7X20Q=
+test_ref: tests/iq/test_environment.py::test_core_package_importable
+text: |
+  Verify the local core package and check_invariants module import cleanly.
+ver_type: IQ

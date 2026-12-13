@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.22
+links:
+- SPEC003: 0hm73uHBff187Hl48NgT8OuY7cylyi4Y9GP4LLyfiuA=
+normative: true
+ref: ''
+reviewed: zu5_y0ipegPPgml0OezabAMgt1eayusfJqGDwP1_LpM=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv005_scripted_path_ast_and_marker_validation
+text: |
+  Verify INV-005 validates tier directory, target file existence, AST function definition, and matching pytest marker.
+ver_type: OQ

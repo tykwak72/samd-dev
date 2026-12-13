@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: '1.10'
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: VxvwEYPNzy94SSCJmHRg6a4TXjt6hLZr95SEolDZ9e8=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv001_placeholder_detection_and_word_boundary
+text: |
+  Verify INV-001 detects unfinished marker tokens on word boundaries without false positives on ordinary substrings.
+ver_type: OQ

@@ -1,0 +1,14 @@
+active: true
+component: git_hook
+derived: false
+deterministic: true
+header: ''
+level: 1.3
+links:
+- RISK003: JarkveT9Pk822o9qGapnJIVtGmLWUZaxLF1O-AAlQEI=
+- URS003: uiF08hIadWKmnbJeUItA5JjKMYkD2uw3NBRp6ezTb5s=
+normative: true
+ref: ''
+reviewed: qu-vapSf3S1V1FCEZynafmkTC3ofBV_FuizHRN-ipxs=
+text: |
+  .githooks/pre-commit executes doorstop -F -W -S and core/check_invariants.py --allow-unreviewed on staged changes so local commits block invariant violations without auto-stamping reviewed hashes, while preserving attribute-level review invalidation and suspect link detection.

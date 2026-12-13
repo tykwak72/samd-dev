@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.5
+links:
+- SPEC004: lMTB99C-vd6DAMpmoU8vSywNBQ9I-Ie6cPVV1juoX78=
+normative: true
+ref: ''
+reviewed: vpucREuL33MWGgDD56JfMeZdEXSwwUR98ROezk2DfhQ=
+test_ref: tests/iq/test_environment.py::test_git_hooks_path_configured
+text: |
+  Verify Git repository core.hooksPath is configured to .githooks.
+ver_type: IQ

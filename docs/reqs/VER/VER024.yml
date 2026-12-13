@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.23
+links:
+- SPEC003: 0hm73uHBff187Hl48NgT8OuY7cylyi4Y9GP4LLyfiuA=
+normative: true
+ref: ''
+reviewed: dfO5ioLDlAqKt69haA_lu98XfIwCJzOzgSZo7wW-esw=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv005_accepts_nested_dir_and_module_pytestmark
+text: |
+  Verify INV-005 accepts scripted test nodes inside nested tier directories using module-level pytestmark.
+ver_type: OQ

@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.6
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: 8lHQrVjKM7wgruiNAsc3GcTrDysgXKyrLb2AmhBKAjU=
+test_ref: tests/oq/test_invariants.py::test_valid_baseline_passes
+text: |
+  Verify check_invariants.py accepts a compliant synthetic repository in strict and allow-unreviewed modes.
+ver_type: OQ

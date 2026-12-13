@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.2
+links:
+- SPEC005: A1F9kIzUEnjHIq5NDDWv5bvvE3kRDRFznV0EN1KI3L0=
+normative: true
+ref: ''
+reviewed: SpJhDl_ntBt6PSqZKnkUPanP7f5oyHCw5KVXsyu_qAM=
+test_ref: tests/iq/test_environment.py::test_doorstop_cli_available
+text: |
+  Verify the doorstop command-line executable is available in the active environment.
+ver_type: IQ

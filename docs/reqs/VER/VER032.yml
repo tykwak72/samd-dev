@@ -1,0 +1,14 @@
+active: true
+assurance_method: unscripted
+derived: false
+header: ''
+level: 1.31
+links:
+- SPEC006: cqSEQj7f51RLi2wTdqua8XHbPqIAunrajaaNyOG4fA8=
+normative: true
+ref: ''
+reviewed: sHpHDbuXN3M3mchyJyEQA0gRoxJ89qYdLn28miA1_Qo=
+test_ref: ''
+text: |
+  Human PQ inspection checklist prior to baseline release: (1) confirm semantic and regulatory accuracy of all active URS, RISK, SPEC, and VER items; (2) inspect git diff to verify no AI agent modified reviewed hashes prior to human approval; (3) confirm GitHub main branch protection enforces strict Qualification CI and authenticated human push/signed release tag.
+ver_type: PQ

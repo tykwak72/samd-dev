@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.11
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: A9dJru-PO7aVAkxRsvFntWO_26ZxG-MGnJsJ9N4x0ng=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv001_rejects_invalid_enum_and_int_for_bool
+text: |
+  Verify INV-001 rejects invalid enum values and integer substitutes for boolean deterministic fields.
+ver_type: OQ

@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.21
+links:
+- SPEC003: 0hm73uHBff187Hl48NgT8OuY7cylyi4Y9GP4LLyfiuA=
+normative: true
+ref: ''
+reviewed: perxjtHLmV-87aMbo7XHrkpIhRje16vn-cC8XaedEOk=
+test_ref: tests/oq/test_invariants.py::test_inv005_unscripted_forbids_test_ref
+text: |
+  Verify INV-005 rejects non-empty test_ref values on unscripted VER items.
+ver_type: OQ

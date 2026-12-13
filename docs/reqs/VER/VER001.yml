@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.0
+links:
+- SPEC005: A1F9kIzUEnjHIq5NDDWv5bvvE3kRDRFznV0EN1KI3L0=
+normative: true
+ref: ''
+reviewed: Ej-7j-J_zjNhb503HctOKs38PCvSjaYhaYIb6cQ5sa8=
+test_ref: tests/iq/test_environment.py::test_python_version
+text: |
+  Verify active Python interpreter satisfies the >= 3.11 runtime requirement.
+ver_type: IQ

@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.28
+links:
+- SPEC004: lMTB99C-vd6DAMpmoU8vSywNBQ9I-Ie6cPVV1juoX78=
+normative: true
+ref: ''
+reviewed: JVOcVa23kxkt6u3-4rygwqxTGihRHoc7TEaD_zWlETw=
+test_ref: |
+  tests/pq/test_workflow.py::test_pq_pre_commit_blocks_invariant_violation
+text: |
+  Verify .githooks/pre-commit aborts local commits when a staged change introduces an invariant violation.
+ver_type: PQ

@@ -1,0 +1,13 @@
+active: true
+category: compliance
+derived: false
+header: ''
+level: 1.4
+links: []
+normative: true
+rationale: |
+  Satisfies ISO 13485 Clause 4.1.6 and FDA CSA installation qualification and reproducible qualification record retention requirements.
+ref: ''
+reviewed: yl9FZVgLktyTTD2BRD52VvXmutIFgMkxuxd-GCR18aA=
+text: |
+  The system shall verify runtime and SOUP prerequisites prior to operation and export reproducible qualification evidence artifacts including Requirements Traceability Matrices and automated test logs.

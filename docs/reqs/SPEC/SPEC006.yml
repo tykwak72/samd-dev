@@ -1,0 +1,14 @@
+active: true
+component: runtime
+derived: false
+deterministic: false
+header: ''
+level: 1.5
+links:
+- RISK004: BGkBZyyIrVSHHKALrlidbqfmU0fx7sE1GBjVwLLG9xQ=
+- URS004: _ExMUbkXmLf1MSGevWpgaqKl9u0OMO8dHuJQUKHkDMk=
+normative: true
+ref: ''
+reviewed: QbW8-CAeGq2eAMcAkMCysCqsBCiO0YGX7l0ZgL3zj_A=
+text: |
+  AGENTS.md prohibits AI coding agents from executing doorstop review or git push, while human approvers inspect requirement semantics and git diff, execute doorstop review and doorstop clear, and push signed baselines through branch-protected strict CI gates.

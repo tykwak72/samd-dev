@@ -1,0 +1,13 @@
+active: true
+category: functional
+derived: false
+header: ''
+level: 1.1
+links: []
+normative: true
+rationale: |
+  Ensures complete V-model traceability and scales verification rigor proportionally to FDA CSA risk and deterministic code boundaries.
+ref: ''
+reviewed: RDhRgJWLzoLqDaZt5SBMnjbsVEd8xbiJg6e0S8fjsgM=
+text: |
+  The system shall enforce bidirectional single-root requirement traceability, FDA CSA risk-based verification rigor by risk level and mitigation type, and mandatory scripted verification for deterministic enforcement components.

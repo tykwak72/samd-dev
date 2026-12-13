@@ -1,0 +1,13 @@
+active: true
+category: compliance
+derived: false
+header: ''
+level: 1.0
+links: []
+normative: true
+rationale: |
+  Prevents configuration drift, untracked attribute tampering, and incomplete requirement text under ISO 13485 and FDA CSA.
+ref: ''
+reviewed: XurLrBGT0bt3m3r0IOfkPgVMzewMR3XBvY32O9cuMj8=
+text: |
+  The system shall enforce Doorstop document configuration hygiene, attribute-level review tracking, strict schema typing, and complete normative content across all controlled requirement documents.

@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.19
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: z-GbpTig-Ow4n-m06qUKmesKsXOBm8XIc7G2CxeLRBo=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv004_core_component_requires_deterministic_true
+text: |
+  Verify INV-004 requires deterministic: true on every active SPEC with component: core.
+ver_type: OQ

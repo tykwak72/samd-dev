@@ -1,0 +1,15 @@
+active: true
+csa_risk: high
+derived: false
+header: ''
+impact: |
+  Configuration drift, malformed types, or untracked custom attributes could silently bypass review hashing and corrupt QMS records.
+level: 1.0
+links:
+- URS001: XurLrBGT0bt3m3r0IOfkPgVMzewMR3XBvY32O9cuMj8=
+mitigation_type: technical_control
+normative: true
+ref: ''
+reviewed: J9Oqe5lqeRxdXDn2O1g9zy9gh01hgr8F7U_xirhLkFs=
+text: |
+  Uncontrolled .doorstop.yml files, unregistered reviewed attributes, invalid schema types, or unfinished draft tokens could enter controlled requirement trees undetected.

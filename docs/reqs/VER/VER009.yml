@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.8
+links:
+- SPEC001: Bb9nwTYiqKEzJ6_4E5Tguz9PJldbxPwHU8y9voulXDs=
+normative: true
+ref: ''
+reviewed: YEj_ezIDF5KPDiIH1hYJAEuB3pyWnbsfDqjTh6auCyA=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv001_rejects_missing_reviewed_attribute_in_config
+text: |
+  Verify INV-001 rejects .doorstop.yml files whose defaults keys are omitted from attributes.reviewed.
+ver_type: OQ

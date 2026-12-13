@@ -1,0 +1,13 @@
+active: true
+category: compliance
+derived: false
+header: ''
+level: 1.2
+links: []
+normative: true
+rationale: |
+  Prevents fabricated test references, silent auto-approval, and untracked edits from entering a qualified baseline.
+ref: ''
+reviewed: uiF08hIadWKmnbJeUItA5JjKMYkD2uw3NBRp6ezTb5s=
+text: |
+  The system shall bind scripted verification cases 1:1 to executable pytest nodes with matching qualification markers, block unreviewed normative items from baseline release, and detect controlled attribute or upstream edits via review invalidation and suspect links.

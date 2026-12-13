@@ -1,0 +1,15 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.17
+links:
+- SPEC002: u5nc6tlKd7Cevl-GD7uJofQ9MTXcKgn3S427Fvul62A=
+normative: true
+ref: ''
+reviewed: ndqn-2QPV0oZ3r7cwnUOm-OWdPjk8heLom5_v926mXY=
+test_ref: |
+  tests/oq/test_invariants.py::test_inv003_high_non_technical_allows_unscripted_oq_pq_only
+text: |
+  Verify INV-003 accepts unscripted OQ or PQ verification for high CSA risks with procedural_control or human_review while rejecting IQ.
+ver_type: OQ

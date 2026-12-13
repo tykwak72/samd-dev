@@ -1,0 +1,14 @@
+active: true
+assurance_method: scripted
+derived: false
+header: ''
+level: 1.1
+links:
+- SPEC005: A1F9kIzUEnjHIq5NDDWv5bvvE3kRDRFznV0EN1KI3L0=
+normative: true
+ref: ''
+reviewed: KdFwhPRvL2sFfZiclJ0S14jKGsIBAWNWwzT7ccV0Njw=
+test_ref: tests/iq/test_environment.py::test_core_dependencies
+text: |
+  Verify required SOUP packages (doorstop, pytest, PyYAML) are installed and importable.
+ver_type: IQ
