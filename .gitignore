@@ -228,6 +228,9 @@ __marimo__/
 docs/published/
 published/
 
+# Generated qualification & RTM artifacts
+/artifacts/
+
 # OS & editor artifacts
 .DS_Store
 Thumbs.db

@@ -4,9 +4,11 @@ set -euo pipefail
 STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
 [[ -z "$STAGED" ]] && exit 0
 
-# Block static .doorstop.yml files outside docs/reqs/
-if echo "$STAGED" | grep -qE '^(tests/|runtime/).*\.doorstop\.yml$'; then
-  echo "[pre-commit] Static .doorstop.yml is forbidden under tests/ or runtime/." >&2
+# Block static .doorstop.yml files anywhere outside docs/reqs/<DOC>/
+BAD_DOORSTOP=$(echo "$STAGED" | grep -E '(^|/)\.doorstop\.yml$' | grep -vE '^docs/reqs/[^/]+/\.doorstop\.yml$' || true)
+if [[ -n "$BAD_DOORSTOP" ]]; then
+  echo "[pre-commit] Static .doorstop.yml is forbidden outside docs/reqs/<DOC>/:" >&2
+  echo "$BAD_DOORSTOP" >&2
   exit 1
 fi
 

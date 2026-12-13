@@ -44,10 +44,6 @@ def test_doorstop_tree_structure() -> None:
         assert config.is_file(), f"Missing Doorstop document config: {config}"
 
 
-@pytest.mark.skipif(
-    bool(os.environ.get("CI")),
-    reason="Git hooks are not required in CI",
-)
 def test_git_hooks_path_configured() -> None:
     result = subprocess.run(
         ["git", "config", "--get", "core.hooksPath"],
