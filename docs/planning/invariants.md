@@ -40,7 +40,8 @@ All requirement artifacts reside under `docs/reqs/` across four ordered document
 * **Downstream Coverage:** Every `active` and `normative` `URS` must have $\ge 1$ incoming link from an `active` `RISK` or `SPEC`; every `active` `RISK` must have $\ge 1$ incoming link from an `active` `SPEC`.
 
 ### INV-003 — FDA CSA Risk-Based Verification Rigor
-* **`high` Risk:** Every `active` `RISK` with `csa_risk: high` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` with `ver_type` in `{"OQ", "PQ"}` and `assurance_method: scripted`.
+* **`high` Risk (`mitigation_type: technical_control`):** Every `active` `RISK` with `csa_risk: high` and `mitigation_type: technical_control` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` with `ver_type` in `{"OQ", "PQ"}` and `assurance_method: scripted`.
+* **`high` Risk (`mitigation_type: procedural_control` or `human_review`):** Every `active` `RISK` with `csa_risk: high` and `mitigation_type` in `{"procedural_control", "human_review"}` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` with `ver_type` in `{"OQ", "PQ"}` (`scripted` or `unscripted`; `unscripted` cases document human verification criteria in `VER.text` and are gated by `INV-006`).
 * **`medium` Risk:** Every `active` `RISK` with `csa_risk: medium` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` (`"IQ"`, `"OQ"`, or `"PQ"`, `scripted` or `unscripted`).
 * **`low` Risk:** Downstream `VER` links are optional; documented rationale in `RISK.impact` and `RISK.text` is enforced by `INV-001`.
 

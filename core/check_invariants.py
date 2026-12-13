@@ -318,11 +318,35 @@ def check_repository(repo_root: Path, *, allow_unreviewed: bool = False) -> list
                 if vp == "VER"
             ]
             csa_risk = item.get("csa_risk")
-            if csa_risk == "high" and not any(
-                v.get("ver_type") in {"OQ", "PQ"} and v.get("assurance_method") == "scripted"
-                for v in vers
-            ):
-                errors.append(_fmt("INV-003", uid, "High CSA risk requires at least one active scripted OQ/PQ VER."))
+            mitigation_type = item.get("mitigation_type")
+
+            if csa_risk == "high":
+                if mitigation_type == "technical_control":
+                    has_qualifying_ver = any(
+                        v.get("ver_type") in {"OQ", "PQ"}
+                        and v.get("assurance_method") == "scripted"
+                        for v in vers
+                    )
+                    if not has_qualifying_ver:
+                        errors.append(
+                            _fmt(
+                                "INV-003",
+                                uid,
+                                "High CSA risk with technical_control requires at least one active scripted OQ/PQ VER.",
+                            )
+                        )
+                elif mitigation_type in {"procedural_control", "human_review"}:
+                    has_qualifying_ver = any(
+                        v.get("ver_type") in {"OQ", "PQ"} for v in vers
+                    )
+                    if not has_qualifying_ver:
+                        errors.append(
+                            _fmt(
+                                "INV-003",
+                                uid,
+                                f"High CSA risk with {mitigation_type} requires at least one active OQ/PQ VER.",
+                            )
+                        )
             elif csa_risk == "medium" and not vers:
                 errors.append(_fmt("INV-003", uid, "Medium CSA risk requires at least one active VER."))
 
