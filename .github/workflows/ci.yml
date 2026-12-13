@@ -21,7 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Configure local Git hooks path for IQ check
+        run: |
+          git config core.hooksPath .githooks
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -68,7 +72,7 @@ jobs:
 
       - name: Upload qualification evidence artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: qualification-evidence-${{ github.sha }}
           path: artifacts/
