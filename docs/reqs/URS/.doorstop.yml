@@ -10,3 +10,6 @@ attributes:
   publish:
     - category
     - rationale
+  reviewed:
+    - category
+    - rationale

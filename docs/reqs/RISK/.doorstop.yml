@@ -13,3 +13,7 @@ attributes:
     - csa_risk
     - impact
     - mitigation_type
+  reviewed:
+    - csa_risk
+    - impact
+    - mitigation_type

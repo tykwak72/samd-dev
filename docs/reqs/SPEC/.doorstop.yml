@@ -11,3 +11,6 @@ attributes:
   publish:
     - component
     - deterministic
+  reviewed:
+    - component
+    - deterministic
