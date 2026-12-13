@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "samd-dev"
+version = "0.1.0"
+description = "Docs-as-Code QMS automation framework for IVD SaMD (ISO 13485 / FDA CSA)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "doorstop>=3.0.0,<4.0.0",
+    "PyYAML>=6.0.1,<7.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/tykwak72/samd-dev"
+Issues = "https://github.com/tykwak72/samd-dev/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*"]
+
+[tool.pytest.ini_options]
+# Ensure the repository root is on sys.path so `core` is importable without PYTHONPATH
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "iq: Installation Qualification",
+    "oq: Operational Qualification",
+    "pq: Performance Qualification",
+]

@@ -1,0 +1,63 @@
+# Repository & Traceability Invariants
+
+Deterministic structural, regulatory, and verification rules enforced by `core/check_invariants.py` across `samd-dev`.
+
+## 1. Boundary with Doorstop Native Validation
+
+`core/check_invariants.py` runs immediately after `doorstop` CLI validation and does not duplicate native Doorstop checks.
+
+| Layer | Responsibility |
+| :--- | :--- |
+| **`doorstop` CLI** | YAML syntax, UID uniqueness, link target existence, blocking links to `active: false` or `normative: false` items, cycle detection, and `reviewed` hash integrity (`suspect` detection). |
+| **`core/check_invariants.py`** | Multi-parent topology, bidirectional coverage, FDA CSA risk-based verification rigor, deterministic execution boundaries, AST/marker test binding, and initial human-review gates. |
+
+## 2. Document Schema & Custom Attributes
+
+All requirement artifacts reside under `docs/reqs/` across four ordered document prefixes.
+
+| Prefix | Role | `normative: false` | Required Custom Attributes | Allowed Values / Types |
+| :--- | :--- | :--- | :--- | :--- |
+| **`URS`** | User Requirements | Allowed (headings only) | None | — |
+| **`RISK`** | Hazard & Risk Analysis | Forbidden | `risk_level` | `"high"`, `"medium"`, `"low"` |
+| **`SPEC`** | Software Specifications | Forbidden | `component`<br>`deterministic` | Non-empty `str` (e.g., `"core"`, `"runtime"`)<br>`bool` (`true` / `false`) |
+| **`VER`** | Verification Cases | Forbidden | `ver_type`<br>`test_ref` | `"iq"`, `"oq"`, `"pq"`<br>`tests/<ver_type>/**/test_*.py::test_*` |
+
+## 3. Invariant Definitions
+
+### INV-001 — Schema, Configuration & Content Integrity
+* **Document Attributes:** Every item in `RISK`, `SPEC`, and `VER` must define its required custom attributes with valid types and enum values; `normative: false` is permitted only in `URS`.
+* **Content Completeness:** Every `active: true` and `normative: true` item must contain non-empty `text` with no standalone placeholder tokens matching word boundaries (`\b(TBD|TODO|FIXME)\b`, case-insensitive).
+* **Configuration Hygiene:** No static `.doorstop.yml` files may exist outside `docs/reqs/` (excluding `.git`, `.venv`, `venv`, `.pytest_cache`, `__pycache__`, `.mypy_cache`, and `.ruff_cache`). Each `docs/reqs/<PREFIX>/.doorstop.yml` must list all custom attributes of that document under `attributes.reviewed` so attribute edits invalidate the `reviewed` hash.
+
+### INV-002 — Bidirectional Graph Connectivity & Topology
+* **Allowed Directed Edges (Child $\rightarrow$ Parent):**
+  * `URS`: No parents permitted.
+  * `RISK`: Links to `URS` only.
+  * `SPEC`: Links to `URS` or `RISK` only.
+  * `VER`: Links to `SPEC` only.
+  * Cross-tier skipping (e.g., `VER` $\rightarrow$ `URS`), reverse links, and same-document links are forbidden.
+* **Upstream Completeness:** Every `active` `RISK` must link to $\ge 1$ `URS`; every `active` `SPEC` must link to $\ge 1$ `URS` or `RISK`; every `active` `VER` must link to $\ge 1$ `SPEC`.
+* **Downstream Coverage:** Every `active` and `normative` `URS` must have $\ge 1$ incoming link from an `active` `RISK` or `SPEC`; every `active` `RISK` must have $\ge 1$ incoming link from an `active` `SPEC`.
+
+### INV-003 — FDA CSA Risk-Based Verification Rigor
+* **`high` Risk:** Every `active` `RISK` with `risk_level: high` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` with `ver_type` in `{"oq", "pq"}`.
+* **`medium` Risk:** Every `active` `RISK` with `risk_level: medium` must trace downstream through $\ge 1$ `active` `SPEC` to $\ge 1$ `active` `VER` (`"iq"`, `"oq"`, or `"pq"`).
+* **`low` Risk:** Downstream `VER` links are optional; documented rationale in `RISK.text` is enforced by `INV-001`.
+
+### INV-004 — Deterministic Execution Boundary
+* **Core Determinism:** Any `active` `SPEC` with `component: core` must declare `deterministic: true` (non-deterministic workflows belong outside `core`).
+* **Mandatory Automated Verification:** Every `active` `SPEC` with `deterministic: true` must have $\ge 1$ incoming link from an `active` `VER`, regardless of whether an upstream `RISK` exists.
+
+### INV-005 — Verification Evidence & Pytest Marker Binding
+* **Path & AST Existence:** Every `active` `VER` must define `test_ref` matching `tests/<ver_type>/**/test_*.py::test_*` (zero or more subdirectories allowed beneath `tests/<ver_type>/`), where `<ver_type>` equals the item's `ver_type`. The target Python file must exist and define a top-level `test_*` function in its AST.
+* **Pytest Marker Alignment:** Either the target test function or its enclosing module (`pytestmark`) must declare `@pytest.mark.<ver_type>` matching `VER.ver_type`.
+* **1:1 Evidence Mapping:** Two distinct `active` `VER` items must not reference the same `test_ref`.
+
+### INV-006 — Human-in-the-Loop (HITL) Review Gate
+* **Approval Hash Required:** Every `active: true` and `normative: true` item across `URS`, `RISK`, `SPEC`, and `VER` must have a non-null `reviewed` hash.
+* **Drafting Exception:** Unreviewed items (`reviewed: null`) are permitted only when `core/check_invariants.py` is invoked with `--allow-unreviewed` during local authoring (used by `.githooks/pre-commit` so agents can commit incremental milestones before batch human review). Default invocation without flags enforces `INV-006` strictly for baseline release and CI gates.
+
+## 4. Enforcement Interface
+
+* **Command:** `python core/check_invariants.py [--allow-unreviewed]`
+* **Exit Codes:** `0` when all invariants pass; `1` when one or more violations are detected, printing `[INV-XXX] <UID/Path>: <reason>` to `stderr`.
