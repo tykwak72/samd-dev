@@ -159,7 +159,11 @@ def _verify_pytest_ast(file_path: Path, func_name: str, expected_marker: str) ->
 def check_repository(repo_root: Path, *, allow_unreviewed: bool = False) -> list[str]:
     errors = _check_config_hygiene(repo_root)
 
-    tree = doorstop.build(cwd=str(repo_root))
+    try:
+        tree = doorstop.build(cwd=str(repo_root))
+    except doorstop.DoorstopError as exc:
+        errors.append(_fmt("INV-001", "docs/reqs", f"Doorstop tree validation failed: {exc}"))
+        return sorted(errors)
     docs = {doc.prefix: doc for doc in tree}
     if set(docs.keys()) != set(EXPECTED_PREFIXES):
         errors.append(
@@ -196,7 +200,11 @@ def check_repository(repo_root: Path, *, allow_unreviewed: bool = False) -> list
             # INV-001: Enum & non-empty content validation
             for attr_name, allowed_vals in enum_rules.items():
                 val = item.get(attr_name)
-                if type(val) is bool and True not in allowed_vals:
+                is_bool_domain = all(isinstance(v, bool) for v in allowed_vals)
+                if is_bool_domain and not isinstance(val, bool):
+                    errors.append(_fmt("INV-001", uid, f"{attr_name} must be a boolean, got '{val}'."))
+                    continue
+                if not is_bool_domain and isinstance(val, bool):
                     val = None
                 if val not in allowed_vals:
                     errors.append(
