@@ -1,0 +1,75 @@
+name: samd-dev Qualification CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: Qualification Gate (IQ / OQ / PQ)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install package and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Prepare evidence directory & environment snapshot
+        run: |
+          mkdir -p artifacts
+          {
+            echo "commit_sha=$(git rev-parse HEAD)"
+            echo "git_ref=${GITHUB_REF}"
+            echo "python_version=$(python --version)"
+            echo "doorstop_version=$(doorstop --version)"
+            echo "--- installed packages ---"
+            python -m pip freeze
+          } > artifacts/env-snapshot.txt
+
+      - name: Strict invariant gate (INV-001 to INV-006)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python core/check_invariants.py 2>&1 | tee artifacts/invariants.log
+
+      - name: Strict Doorstop validation (no reformat, warnings as errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          doorstop -F -e 2>&1 | tee artifacts/doorstop.log
+          git diff --exit-code
+
+      - name: Run IQ, OQ, and PQ test suites
+        run: |
+          pytest -m "iq or oq or pq" -v --junitxml=artifacts/junit-results.xml
+
+      - name: Export Requirements Traceability Matrix (RTM)
+        run: doorstop publish all artifacts/rtm --markdown
+
+      - name: Upload qualification evidence artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-evidence-${{ github.sha }}
+          path: artifacts/
+          retention-days: 90

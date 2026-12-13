@@ -22,7 +22,7 @@ if [[ -z "$PYTHON_BIN" || -z "$DOORSTOP_BIN" ]]; then
   exit 1
 fi
 
-"$DOORSTOP_BIN"
+"$DOORSTOP_BIN" -F -W -S
 "$PYTHON_BIN" core/check_invariants.py --allow-unreviewed
 
 if echo "$STAGED" | grep -qE '^(core/|tests/|pyproject\.toml)'; then

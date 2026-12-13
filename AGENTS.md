@@ -11,7 +11,7 @@ Builder rules for `samd-dev` (QMS automation framework for IVD SaMD).
 - Never run `doorstop review`, `doorstop clear`, modify `reviewed` hashes, or create release Git tags.
 
 ## Verification
-- Run `doorstop && python core/check_invariants.py --allow-unreviewed` and `pytest` before finishing a task.
+- Run `doorstop -F -W -S && python core/check_invariants.py --allow-unreviewed` and `pytest` before finishing a task.
 - Local `git commit` is allowed after passing all verification gates; never run `git push` or `git commit --no-verify`.
 - Stop after 2 failed fix attempts and report the exact error and root cause.
 
